@@ -1,5 +1,3 @@
-scriptName "redeploy_manager";
-
 #define DEPLOY_DISPLAY (findDisplay 5201)
 #define DEPLOY_LIST_IDC 201
 #define DEPLOY_BUTTON_IDC 202
@@ -185,16 +183,18 @@ while {true} do {
         if (count (KPLIB_respawnPositionsList select _idxchoice) == 3) then {
             private _truck = (KPLIB_respawnPositionsList select _idxchoice) select 2;
             player setposATL (_truck getPos [5 + (random 3), random 360]);
+            player setDir (random 360);
             KPLIB_respawn_mobile_done = true;
         } else {
             private _destpos = ((KPLIB_respawnPositionsList select _idxchoice) select 1);
             player setposATL [((_destpos select 0) + 5) - (random 10),((_destpos select 1) + 5) - (random 10),(_destpos select 2)];
+            player setDir (random 360);
         };
 
         if ((lbCurSel 203) > 0) then {
             private _selectedLoadout = _loadouts_data select ((lbCurSel 203) - 1);
             if (KPLIB_ace && KPLIB_param_arsenalType) then {
-                [player, _selectedLoadout select 1, KP_liberation_fill_mags] call CBA_fnc_setLoadout;
+                [player, _selectedLoadout select 1, KPLIB_fill_mags] call CBA_fnc_setLoadout;
             } else {
                 [player, [profileNamespace, _selectedLoadout]] call BIS_fnc_loadInventory;
             };
